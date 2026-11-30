@@ -73,17 +73,19 @@
       if (banner) banner.hidden = true;
     }
 
-    // The tag is already loaded in <head> with analytics_storage denied by
-    // default, so Accept/Decline only flips the consent state; it never
-    // injects the tag.
+    // Basic consent mode: the tag is not loaded until the visitor accepts.
+    // Accept grants consent and then loads it (psLoadAnalytics, defined in
+    // each page's <head>); Decline never loads it. On a page view after an
+    // earlier Accept, the <head> script has already loaded it.
     function grant() {
-      localStorage.setItem(STORAGE_KEY, 'granted');
+      try { localStorage.setItem(STORAGE_KEY, 'granted'); } catch (e) {}
       gtag('consent', 'update', { analytics_storage: 'granted' });
+      if (window.psLoadAnalytics) window.psLoadAnalytics();
       hideBanner();
     }
 
     function deny() {
-      localStorage.setItem(STORAGE_KEY, 'denied');
+      try { localStorage.setItem(STORAGE_KEY, 'denied'); } catch (e) {}
       gtag('consent', 'update', { analytics_storage: 'denied' });
       hideBanner();
     }
@@ -96,9 +98,9 @@
     }
 
     if (stored === 'granted') {
-      gtag('consent', 'update', { analytics_storage: 'granted' });
+      if (window.psLoadAnalytics) window.psLoadAnalytics();
     } else if (stored === 'denied') {
-      gtag('consent', 'update', { analytics_storage: 'denied' });
+      // Nothing to do: the tag is never loaded.
     } else {
       showBanner();
     }
