@@ -159,6 +159,51 @@ function serve() {
   });
   await p.close();
 
+  // Basic consent mode: no request leaves the site until the visitor presses
+  // Accept, on any page; Accept loads the tag; a later visit loads it at once;
+  // Decline never does. Third-party requests are aborted, but still seen.
+  const thirdParty = async (fn) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const seen = [];
+    ctx.on('request', r => { if (!r.url().startsWith('http://localhost')) seen.push(new URL(r.url()).host); });
+    await ctx.route(/^(?!http:\/\/localhost)/, r => r.abort());
+    const pg = await ctx.newPage();
+    await fn(pg, seen);
+    await ctx.close();
+    return seen;
+  };
+  for (const page of PAGES) {
+    await t(`${page}: nothing sent to a third party before consent`, async () => {
+      const seen = await thirdParty(async pg => {
+        await pg.goto(U + page.slice(1), { waitUntil: 'networkidle' });
+        assert(await pg.locator('#cookie-banner').isVisible(), 'cookie banner not shown');
+      });
+      assert.deepStrictEqual(seen, []);
+    });
+  }
+  await t('Accept loads Google Analytics, and a later page view loads it at once', async () => {
+    const seen = await thirdParty(async (pg, seen) => {
+      await pg.goto(U, { waitUntil: 'networkidle' });
+      assert.deepStrictEqual(seen, []);
+      await pg.click('#cookie-accept');
+      await pg.waitForTimeout(300);
+      assert(seen.includes('www.googletagmanager.com'), 'tag not loaded on Accept');
+      seen.length = 0;
+      await pg.goto(U + 'pricing/', { waitUntil: 'networkidle' });
+      assert(!(await pg.locator('#cookie-banner').isVisible()));
+    });
+    assert(seen.includes('www.googletagmanager.com'), 'tag not loaded after an earlier Accept');
+  });
+  await t('Decline never loads Google Analytics', async () => {
+    const seen = await thirdParty(async pg => {
+      await pg.goto(U, { waitUntil: 'networkidle' });
+      await pg.click('#cookie-decline');
+      await pg.goto(U + 'faq/', { waitUntil: 'networkidle' });
+      assert(!(await pg.locator('#cookie-banner').isVisible()));
+    });
+    assert.deepStrictEqual(seen, []);
+  });
+
   await browser.close();
   srv.close();
   console.log(fails ? `\n${fails} failed` : '\nall passed');
