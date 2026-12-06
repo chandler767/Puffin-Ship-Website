@@ -32,7 +32,7 @@ def page(body_extra="", head_extra="", faq=None, jsonld_faq=None, signup=None):
     faq = GOOD_FAQ if faq is None else faq
     jsonld_faq = faq if jsonld_faq is None else jsonld_faq
     signup = signup if signup is not None else (
-        f'<a href="{SIGNUP_URL}" data-signup class="btn">Get started</a>')
+        f'<a href="{SIGNUP_URL}&amp;from=test" data-signup class="btn">Get started</a>')
     faq_html = "".join(
         f'<div class="faq-item"><h3 class="faq-q">{q}</h3><p class="faq-a">{a}</p></div>'
         for q, a in faq)
@@ -113,8 +113,26 @@ class CheckSiteTests(unittest.TestCase):
         self.assertFlags(page(signup='<a href="https://example.com" data-signup>Get started</a>'),
                          "Get started")
 
+    def test_get_started_to_sign_in_flagged(self):
+        # The bare login page opens sign-in, which loses new visitors.
+        self.assertFlags(page(signup='<a href="https://app.puffinship.com/login" data-signup>Get started</a>'),
+                         "Get started")
+
+    def test_get_started_without_placement_flagged(self):
+        self.assertFlags(page(signup=f'<a href="{SIGNUP_URL}" data-signup>Get started</a>'), "Get started")
+
+    def test_get_started_bad_placement_flagged(self):
+        for bad in ("&amp;from=", "&amp;from=Home Hero", "&amp;from=home-hero&amp;x=1", "&amp;from=-x"):
+            self.assertFlags(page(signup=f'<a href="{SIGNUP_URL}{bad}" data-signup>Get started</a>'),
+                             "Get started")
+
+    def test_get_started_placement_passes(self):
+        for ok in ("nav", "home-hero", "pricing-plan", "page404"):
+            html = page(signup=f'<a href="{SIGNUP_URL}&amp;from={ok}" data-signup>Get started</a>')
+            self.assertEqual(check(html, GOOD_LLMS), [], ok)
+
     def test_get_started_missing_data_signup(self):
-        self.assertFlags(page(signup=f'<a href="{SIGNUP_URL}">Get started</a>'), "data-signup")
+        self.assertFlags(page(signup=f'<a href="{SIGNUP_URL}&amp;from=test">Get started</a>'), "data-signup")
 
     def test_page_without_get_started_flagged(self):
         self.assertFlags(page(signup=""), "Get started")
@@ -396,7 +414,7 @@ class RetiredTermTests(unittest.TestCase):
 GA = ("<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-RY63074N1P\"></script>"
       "<script>gtag('config', 'G-RY63074N1P', {});</script>")
 HEADER = ('<header id="top"><a href="/">Home</a><a href="/pricing/"{cur}>Pricing</a>'
-          f'<a href="{SIGNUP_URL}" data-signup>Get started</a></header>')
+          f'<a href="{SIGNUP_URL}&amp;from=nav" data-signup>Get started</a></header>')
 FOOTER = '<footer><a href="/pricing/">Pricing</a></footer>'
 BANNER = '<div id="cookie-banner"><p>Cookies?</p><div><button>Accept</button></div></div>'
 

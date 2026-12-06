@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Puffin Ship: Automated Video Production</title>
-  <meta name="description" content="Choose the type of video, upload your files and answer a few questions. Puffin Ship builds a project that makes it, and every video after that reuses the same style." />
+  <meta name="description" content="Turn webinars, demos and recordings into captioned, on-brand shorts. Set it up once, get a Final Cut Pro project as well as the MP4, and make videos from Claude or ChatGPT over MCP." />
   <link rel="canonical" href="https://puffinship.com/" />
   <link rel="icon" id="favicon" type="image/png" href="/assets/logo/puffin-mark.png" />
   <script>
@@ -62,7 +62,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Puffin Ship" />
   <meta property="og:title" content="Puffin Ship: Automated Video Production" />
-  <meta property="og:description" content="Choose the type of video, upload your files and answer a few questions. Puffin Ship builds a project that makes it, and every video after that reuses the same style." />
+  <meta property="og:description" content="Turn webinars, demos and recordings into captioned, on-brand shorts. Set it up once, get a Final Cut Pro project as well as the MP4, and make videos from Claude or ChatGPT over MCP." />
   <meta property="og:url" content="https://puffinship.com/" />
   <meta property="og:image" content="https://puffinship.com/assets/og-image.jpg?v=8" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -71,7 +71,7 @@
   <meta property="og:image:alt" content="Puffin Ship: automate the boring part of making content. Over an hour per short, by hand. A few minutes with Puffin Ship." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Puffin Ship: Automated Video Production" />
-  <meta name="twitter:description" content="Choose the type of video, upload your files and answer a few questions. Puffin Ship builds a project that makes it, and every video after that reuses the same style." />
+  <meta name="twitter:description" content="Turn webinars, demos and recordings into captioned, on-brand shorts. Set it up once, get a Final Cut Pro project as well as the MP4, and make videos from Claude or ChatGPT over MCP." />
   <meta name="twitter:image" content="https://puffinship.com/assets/og-image.jpg?v=8" />
   <meta name="twitter:image:alt" content="Puffin Ship: automate the boring part of making content. Over an hour per short, by hand. A few minutes with Puffin Ship." />
   <script type="application/ld+json">
@@ -187,7 +187,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:ital,wght@0,300..800;1,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/site.css?v=6" />
+  <link rel="stylesheet" href="/assets/site.css?v=7" />
   <script defer src="/assets/site.js?v=6"></script>
 </head>
 <body>
@@ -211,7 +211,7 @@
       <div class="nav-cta">
         <!-- Every "Get started" link goes to the same signup URL, and
              .github/scripts/check_site.py fails the build if one drifts. -->
-        <a href="https://app.puffinship.com/login" data-signup class="btn btn-primary btn-sm">Get started</a>
+        <a href="https://app.puffinship.com/login?mode=signup&amp;from=nav" data-signup class="btn btn-primary btn-sm">Get started</a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" hidden>
           <span class="nav-toggle-icon" aria-hidden="true"><span></span></span><span class="nav-toggle-text">Menu</span>
         </button>
@@ -220,26 +220,25 @@
   </header>
   <main id="main">
   <!-- ── Hero ───────────────────────────────────────────────────────────── -->
+  <!-- 2026-12-06 rewrite: the hero says why Puffin Ship rather than editing by
+       hand, asking a chat AI, or a clipper. Each point is one differentiator. -->
   <div class="hero-outer">
     <div class="hero-glow" aria-hidden="true"></div>
     <section class="wrap hero">
       <div class="hero-copy">
-      <!-- Chandler's original headline, restored 2026-11-28 at his request. -->
-      <div class="hero-eyebrow">Stop wasting time and money</div>
-      <h1 class="hero-h1">Automate the <span>boring part</span> of making&nbsp;content.</h1>
-      <ul class="hero-chores" aria-label="What Puffin Ship does for you">
-        <li>Scrubbing timelines</li>
-        <li>Cropping to vertical</li>
-        <li>Typing captions</li>
-        <li>Cutting the pauses</li>
+      <div class="hero-eyebrow">Automated video production</div>
+      <h1 class="hero-h1">Turn recordings into shorts that look <span>the same every&nbsp;time.</span></h1>
+      <p class="hero-body">Upload a webinar, demo or talk to camera. Get back captioned, on-brand shorts, ready&nbsp;to&nbsp;post.</p>
+      <ul class="hero-points">
+        <li><strong>Set it up once.</strong> Every later video keeps the same captions, pacing and brand.</li>
+        <li><strong>Keep editing if you want.</strong> You get a Final Cut Pro project, not only a finished MP4.</li>
+        <li><strong>Works with your AI agent.</strong> On their own, Claude and ChatGPT write scripts, not edited videos. Connected to Puffin Ship over MCP, they make the video.</li>
       </ul>
-      <p class="hero-body">Upload any recording. Get back captioned, on-brand shorts, ready&nbsp;to&nbsp;post.</p>
-      <p class="hero-for">For marketing teams, agencies, and creators.</p>
       <div class="hero-actions">
-        <a href="https://app.puffinship.com/login" data-signup class="btn btn-primary btn-lg">Get started</a>
-        <a href="/showcase/" class="btn btn-outline btn-lg">See what it makes</a>
+        <a href="https://app.puffinship.com/login?mode=signup&amp;from=home-hero" data-signup class="btn btn-primary btn-lg">Get started</a>
+        <a href="#before-after" class="btn btn-outline btn-lg">See a before and after</a>
       </div>
-      <p class="hero-credit">New accounts start with $25 in credit. <a class="fine-link" href="https://app.puffinship.com/terms">Some restrictions apply.</a></p>
+      <p class="hero-credit">New accounts start with $25 in credit. For marketing teams, agencies, and creators.</p>
       </div>
       <!-- Quickstart video slot. To swap in a new quickstart, replace
            assets/tour/getting-started.mp4 and .jpg, bump the ?v= on both
@@ -257,9 +256,116 @@
     </section>
   </div>
 
-  <!-- ── Four steps ─────────────────────────────────────────────────────── -->
-  <section id="steps" class="how-band" aria-labelledby="steps-h">
+  <!-- ── Before and after ───────────────────────────────────────────────── -->
+  <!-- Built only from the showcase's product tutorial. The "after" list names
+       what is visible in that video; the "before" names what went into it.
+       No invented customers, numbers or quotes. -->
+  <section id="before-after" class="how-band" aria-labelledby="ba-h">
     <div class="wrap section-pad">
+      <div class="section-head">
+        <div class="eyebrow">Before and after</div>
+        <h2 id="ba-h" class="section-h2">From raw recordings to a finished short</h2>
+        <p class="section-sub">One of the videos in our showcase, a product tutorial, and what Puffin Ship did to it.</p>
+      </div>
+      <div class="ba">
+        <div class="ba-before">
+          <div class="ba-label">Before</div>
+          <h3 class="ba-title">What went in</h3>
+          <ul class="ba-files">
+            <li><span class="ba-file-icon" aria-hidden="true"></span><span><strong>The presenter</strong><small>Talking to camera, unedited</small></span></li>
+            <li><span class="ba-file-icon" aria-hidden="true"></span><span><strong>The terminal demos</strong><small>Screen recordings, unedited</small></span></li>
+          </ul>
+          <p class="ba-note">No captions, no cuts, nothing lined up yet.</p>
+        </div>
+        <div class="ba-arrow" aria-hidden="true"><span>Puffin Ship</span></div>
+        <figure class="ba-after vcard" id="product-tutorial">
+          <div class="ba-label">After</div>
+          <div class="sample-frame">
+            <video controls controlslist="nodownload" disablepictureinpicture playsinline preload="none" poster="/assets/showcase/product-tutorial.jpg" data-name="product-tutorial" aria-label="A vertical product tutorial: terminal demos above a presenter, with captions." width="720" height="1280">
+              <source src="/assets/showcase/product-tutorial.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="sample-fs" aria-label="Play Your tests pass. Your docs are wrong. full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+          <figcaption>
+            <h3 class="vcard-title">Your tests pass. Your docs are wrong.</h3>
+            <p class="vcard-meta"><span class="chip">Tutorial for a tool or library</span><span class="chip chip-quiet">0:48</span></p>
+            <ul class="reuse-list ba-did">
+              <li>Vertical, with the demos stacked above the presenter</li>
+              <li>Demos cut to follow what the presenter says</li>
+              <li>Word-by-word captions and a closing card</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="band-more"><a class="more-link" href="/showcase/">See the whole showcase <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  <!-- ── Comparison ─────────────────────────────────────────────────────── -->
+  <!-- Keep this honest: say only what is true of every chat AI and clipper,
+       and nothing about a named competitor that we can't check. -->
+  <section class="wrap section-pad" aria-labelledby="vs-h">
+    <div class="section-head">
+      <div class="eyebrow">Why Puffin Ship</div>
+      <h2 id="vs-h" class="section-h2">Puffin Ship, a chat AI, or a clipper?</h2>
+      <p class="section-sub">All three can help with a short. They hand you different things.</p>
+    </div>
+    <div class="vs">
+      <div class="vs-col vs-us">
+        <h3 class="vs-name">Puffin Ship</h3>
+        <dl>
+          <dt>What you get</dt><dd>A finished MP4, subtitles, and a Final Cut Pro project you can keep editing.</dd>
+          <dt>The next video</dt><dd>Press New Video. The saved project gives it the same captions, pacing and brand.</dd>
+          <dt>With your AI agent</dt><dd>Claude, ChatGPT and other MCP clients can start projects, upload footage and make videos with it.</dd>
+        </dl>
+      </div>
+      <div class="vs-col">
+        <h3 class="vs-name">A chat AI on its own</h3>
+        <dl>
+          <dt>What you get</dt><dd>A script, ideas and a list of cuts. The editing is still yours to do.</dd>
+          <dt>The next video</dt><dd>You describe the style again, then edit again.</dd>
+          <dt>With your AI agent</dt><dd>It is the agent. Connect it to Puffin Ship and it can make the video too.</dd>
+        </dl>
+      </div>
+      <div class="vs-col">
+        <h3 class="vs-name">An AI clipper</h3>
+        <dl>
+          <dt>What you get</dt><dd>Captioned clips picked from a long recording.</dd>
+          <dt>The next video</dt><dd>Depends on the tool's presets.</dd>
+          <dt>With your AI agent</dt><dd>Depends on the tool.</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="vs-note">Tools change often. Before you choose, check what each one exports and whether it keeps your style from one video to the next.</p>
+    <div class="vs-cta">
+      <a href="https://app.puffinship.com/login?mode=signup&amp;from=home-mid" data-signup class="btn btn-primary btn-lg">Get started</a>
+    </div>
+  </section>
+
+  <!-- ── Reuse ──────────────────────────────────────────────────────────── -->
+  <section class="how-band" aria-labelledby="reuse-h">
+    <div class="wrap section-pad">
+      <div class="reuse">
+        <div class="reuse-copy">
+          <div class="eyebrow">Set it up once</div>
+          <h2 id="reuse-h" class="section-h2">The second video looks like the first.</h2>
+          <p>Your project is a reusable video template. It remembers the shape, the pacing, the captions, the graphics, your brand, and where it stops for you to check. These two videos came from the same project. Only the script changed.</p>
+          <ul class="reuse-list">
+            <li>A new video takes a new script, new footage or a new topic</li>
+            <li>Change the project once and every later video gets the change</li>
+            <li>Make as many videos from one project as you like</li>
+          </ul>
+        </div>
+        <div class="reuse-posters">
+          <a href="/showcase/#snowboard"><img src="/assets/showcase/snowboard.jpg" alt="" width="720" height="1280" /><span>How to Buy a Snowboard</span></a>
+          <a href="/showcase/#turkey"><img src="/assets/showcase/turkey.jpg" alt="" width="720" height="1280" /><span>Deep frying a turkey</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Four steps ─────────────────────────────────────────────────────── -->
+  <section id="steps" class="wrap section-pad" aria-labelledby="steps-h">
       <div class="section-head">
         <div class="eyebrow">How it works</div>
         <h2 id="steps-h" class="section-h2">Four steps. The last one repeats.</h2>
@@ -269,7 +375,7 @@
         <li><div class="card">
           <div class="step-badge" aria-hidden="true">1</div>
           <h3 class="step-title">Choose the type</h3>
-          <p class="step-desc">A talking-head short, a product demo, an AI avatar, clips from a webinar, a story from your trip, or describe something else.</p>
+          <p class="step-desc">Clips from a webinar, a product demo, a talking-head short, a tutorial, an AI avatar, or describe something else.</p>
         </div></li>
         <li><div class="card">
           <div class="step-badge" aria-hidden="true">2</div>
@@ -289,105 +395,6 @@
         </div></li>
       </ol>
       <p class="band-more"><a class="more-link" href="/how-it-works/">See each step <span aria-hidden="true">&rarr;</span></a></p>
-    </div>
-  </section>
-
-  <!-- ── Showcase strip ─────────────────────────────────────────────────── -->
-  <section class="wrap section-pad" aria-labelledby="show-h">
-    <div class="section-head">
-      <div class="eyebrow">Showcase</div>
-      <h2 id="show-h" class="section-h2">Made with Puffin Ship</h2>
-      <p class="section-sub">Recent videos from our founder's own workspace, each one made by a project built in those four steps.</p>
-    </div>
-    <div class="vgrid strip" tabindex="0" role="region" aria-label="Featured videos">
-        <figure class="vcard" id="snowboard">
-          <div class="sample-frame">
-            <video controls controlslist="nodownload" disablepictureinpicture playsinline preload="none" poster="/assets/showcase/snowboard.jpg" data-name="snowboard" aria-label="A vertical explainer on choosing a snowboard, with animated diagrams of board length, shape and profile and word-by-word captions." width="720" height="1280">
-              <source src="/assets/showcase/snowboard.mp4" type="video/mp4" />
-            </video>
-            <button type="button" class="sample-fs" aria-label="Play How to Buy a Snowboard full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-          </div>
-          <figcaption>
-            <h3 class="vcard-title">How to Buy a Snowboard</h3>
-            <p class="vcard-meta"><span class="chip">Explainer told in animated graphics</span><span class="chip chip-quiet">1:54</span></p>
-            <p class="vcard-desc">Length, width, shape, flex and profile, each drawn as its own animated graphic, with captions throughout. Presented by Chandler's AI avatar.</p>
-          </figcaption>
-        </figure>
-        <figure class="vcard" id="fake-snow">
-          <div class="sample-frame">
-            <video controls controlslist="nodownload" disablepictureinpicture playsinline preload="none" poster="/assets/showcase/fake-snow.jpg" data-name="fake-snow" aria-label="A vertical explainer on snowmaking, with animated graphics of a snow gun bead next to a snowflake, and captions." width="720" height="1280">
-              <source src="/assets/showcase/fake-snow.mp4" type="video/mp4" />
-            </video>
-            <button type="button" class="sample-fs" aria-label="Play Is “fake snow” actually fake? full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-          </div>
-          <figcaption>
-            <h3 class="vcard-title">Is “fake snow” actually fake?</h3>
-            <p class="vcard-meta"><span class="chip">News or commentary series</span><span class="chip chip-quiet">0:56</span></p>
-            <p class="vcard-desc">How snowmaking works: the same ice as a snowflake in a new shape, explained in animated graphics. Presented by Chandler's AI avatar.</p>
-          </figcaption>
-        </figure>
-        <figure class="vcard" id="railway-market">
-          <div class="sample-frame">
-            <video controls controlslist="nodownload" disablepictureinpicture playsinline preload="none" poster="/assets/showcase/railway-market.jpg" data-name="railway-market" aria-label="A vertical travel short of a market on railway tracks in Thailand, with a train passing the stalls, callouts and captions." width="720" height="1280">
-              <source src="/assets/showcase/railway-market.mp4" type="video/mp4" />
-            </video>
-            <button type="button" class="sample-fs" aria-label="Play Maeklong Railway Market full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-          </div>
-          <figcaption>
-            <h3 class="vcard-title">Maeklong Railway Market</h3>
-            <p class="vcard-meta"><span class="chip">Story from your footage</span><span class="chip chip-quiet">0:51</span></p>
-            <p class="vcard-desc">Travel clips of the market on the train tracks, cut into one story with location and fact callouts. Presented by Chandler's AI avatar.</p>
-          </figcaption>
-        </figure>
-    </div>
-    <p class="swipe-hint" aria-hidden="true">Swipe for more <span aria-hidden="true">&rarr;</span></p>
-    <p class="band-more"><a class="more-link" href="/showcase/">See the whole showcase <span aria-hidden="true">&rarr;</span></a></p>
-  </section>
-
-  <!-- ── Reuse ──────────────────────────────────────────────────────────── -->
-  <section class="how-band" aria-labelledby="reuse-h">
-    <div class="wrap section-pad">
-      <div class="reuse">
-        <div class="reuse-copy">
-          <div class="eyebrow">Step four</div>
-          <h2 id="reuse-h" class="section-h2">Set it up once. Reuse it every time.</h2>
-          <p>Your project is a reusable video template. It remembers everything you answered: the shape, the pacing, the captions, the graphics, your brand, and where it stops for you to check. The snowboard and turkey videos came from the same project. Only the script changed.</p>
-          <ul class="reuse-list">
-            <li>A new video takes a new script, new footage or a new topic</li>
-            <li>Change the project once and every later video gets the change</li>
-            <li>Make as many videos from one project as you like</li>
-          </ul>
-        </div>
-        <div class="reuse-posters">
-          <a href="/showcase/#snowboard"><img src="/assets/showcase/snowboard.jpg" alt="" width="720" height="1280" /><span>How to Buy a Snowboard</span></a>
-          <a href="/showcase/#turkey"><img src="/assets/showcase/turkey.jpg" alt="" width="720" height="1280" /><span>Deep frying a turkey</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Types ──────────────────────────────────────────────────────────── -->
-  <section class="wrap section-pad" aria-labelledby="types-h">
-    <div class="section-head">
-      <div class="eyebrow">Step one</div>
-      <h2 id="types-h" class="section-h2">What do you want to make?</h2>
-      <p class="section-sub">Pick the closest type and the questions fit it. If none fits, describe your idea and it builds the project with you.</p>
-    </div>
-      <ul class="types">
-        <li><span class="ti" aria-hidden="true">🎙️</span>Talking-head short from a recording</li>
-        <li><span class="ti" aria-hidden="true">📝</span>Short from a script you write</li>
-        <li><span class="ti" aria-hidden="true">🧑‍💻</span>AI avatar presenter</li>
-        <li><span class="ti" aria-hidden="true">🖥️</span>Product demo or walkthrough</li>
-        <li><span class="ti" aria-hidden="true">🛠️</span>Tutorial for a tool or library</li>
-        <li><span class="ti" aria-hidden="true">✂️</span>Clips from a webinar, talk or podcast</li>
-        <li><span class="ti" aria-hidden="true">🎮</span>Stream or gameplay highlights</li>
-        <li><span class="ti" aria-hidden="true">📰</span>News or commentary series</li>
-        <li><span class="ti" aria-hidden="true">🎞️</span>Story from your footage</li>
-        <li><span class="ti" aria-hidden="true">🚀</span>Founder or pitch video</li>
-        <li><span class="ti" aria-hidden="true">✨</span>Explainer told in animated graphics</li>
-        <li><span class="ti" aria-hidden="true">📄</span>Turn a blog post or article into a short</li>
-        <li class="types-else"><span class="ti" aria-hidden="true">💬</span>Something else</li>
-      </ul>
   </section>
 
   <!-- ── AI agents ──────────────────────────────────────────────────────── -->
@@ -395,8 +402,8 @@
     <div class="wrap section-pad agent-split">
       <div class="section-head">
         <div class="eyebrow">Use with your AI agent</div>
-        <h2 id="agents-h" class="section-h2">Already work with an AI agent? Ask it for the video.</h2>
-        <p class="section-sub">Puffin Ship connects to any AI tool that supports MCP. Your agent can start a project with you, upload your footage, make the video when you say yes, and hand you the finished files.</p>
+        <h2 id="agents-h" class="section-h2">Your AI agent writes the script. Puffin Ship makes the video.</h2>
+        <p class="section-sub">Puffin Ship connects to any AI tool that supports MCP. Your agent can start a project with you, upload your footage, make the video when you say yes, and hand you the MP4 and the Final Cut Pro project.</p>
         <ul class="client-list"><li>ChatGPT</li><li>Claude</li><li>Cursor</li><li>Gemini CLI</li><li>VS Code</li><li>and any other MCP client</li></ul>
         <p style="margin-top:22px"><a class="more-link" href="/ai-agents/">Connect your AI agent <span aria-hidden="true">&rarr;</span></a></p>
       </div>
@@ -404,28 +411,34 @@
         <ol>
           <li><span class="n" aria-hidden="true">1</span><div><strong>Add Puffin Ship as a connector</strong>
             <div class="url-row"><code class="url-code" id="mcp-url-home">https://app.puffinship.com/mcp</code><button type="button" class="copy-btn" data-copy="mcp-url-home" hidden>Copy</button></div></div></li>
-          <li><span class="n" aria-hidden="true">2</span><div><strong>Ask for a video</strong><p>"Make me a 60-second vertical video from the interview I'm about to upload."</p></div></li>
+          <li><span class="n" aria-hidden="true">2</span><div><strong>Ask for a video</strong><p>"Make me a 60-second vertical video from the webinar I'm about to upload."</p></div></li>
           <li><span class="n" aria-hidden="true">3</span><div><strong>Say yes when it asks</strong><p>It asks before anything that costs money, then hands you the video.</p></div></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- ── Pricing teaser ─────────────────────────────────────────────────── -->
+  <!-- ── Pricing ────────────────────────────────────────────────────────── -->
+  <!-- The page's one "Some restrictions apply" link lives here (check_site.py
+       needs one wherever the credit is stated). -->
   <section class="wrap section-pad" aria-labelledby="price-h">
     <div class="callout">
       <div>
         <div class="eyebrow">Pricing</div>
         <h2 id="price-h">One plan. Pay for what you use.</h2>
-        <p>A token is one cent, every version shows the tokens it used, and nothing is charged automatically. New accounts start with $25 in credit. <a class="fine-link" href="https://app.puffinship.com/terms">Some restrictions apply.</a></p>
+        <!-- PLACEHOLDER: waiting on a real figure for a typical 60-second short.
+             Replace the marked span (and add the figure to check_site.py's
+             allowed amounts) before publishing. -->
+        <p class="price-typical">A typical 60-second short costs about <mark class="placeholder">[PLACEHOLDER: cost per 60-second short]</mark>.</p>
+        <p>You pay for what each version uses, every version shows it, and nothing is charged automatically. New accounts start with $25 in credit. <a class="fine-link" href="https://app.puffinship.com/terms">Some restrictions apply.</a></p>
       </div>
       <a href="/pricing/" class="btn btn-outline btn-lg">See pricing</a>
     </div>
   </section>
   <section class="wrap closing" aria-labelledby="closing-h">
-    <h2 id="closing-h" class="section-h2">Your next video is four steps away.</h2>
-    <a href="https://app.puffinship.com/login" data-signup class="btn btn-primary btn-lg">Get started</a>
-    <p class="hero-credit" style="margin-top:14px">New accounts start with $25 in credit. <a class="fine-link" href="https://app.puffinship.com/terms">Some restrictions apply.</a></p>
+    <h2 id="closing-h" class="section-h2">Set up your first short today.</h2>
+    <a href="https://app.puffinship.com/login?mode=signup&amp;from=home-footer" data-signup class="btn btn-primary btn-lg">Get started</a>
+    <p class="hero-credit" style="margin-top:14px">New accounts start with $25 in credit.</p>
   </section>
   </main>
   <!-- Footer: the same on every page (check_site.py fails if one drifts). -->
