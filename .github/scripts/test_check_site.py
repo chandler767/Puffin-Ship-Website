@@ -100,6 +100,15 @@ class CheckSiteTests(unittest.TestCase):
     def test_dollar_amount_flagged(self):
         self.assertFlags(page(body_extra="<p>Includes $25 of credit</p>"), "dollar amount")
 
+    def test_typical_cost_allowed(self):
+        html = page(body_extra="<p>Most shorts cost about $1 to $2.</p>")
+        self.assertEqual(check(html, GOOD_LLMS), [])
+
+    def test_other_cost_flagged(self):
+        for bad in ("<p>Most shorts cost about $1 to $5.</p>", "<p>Shorts cost $1 to $2.</p>",
+                    "<p>Most shorts cost about $3.</p>"):
+            self.assertFlags(page(body_extra=bad), "dollar amount")
+
     def test_dollar_amount_in_llms_flagged(self):
         self.assertFlags(page(), "dollar amount", llms="# P\n\nGet $ 10 credit.\n")
 

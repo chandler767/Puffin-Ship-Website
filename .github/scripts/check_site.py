@@ -11,7 +11,8 @@ Rules (see CLAUDE.md and the repositioning design):
 - No "early access", "waitlist", "launching soon", "beta" or "free" (the
   product is not free; new accounts get starting credit). Hyphenated forms
   like "free-form" are allowed.
-- No dollar amounts, except the approved credit offer CREDIT_OFFER. Wherever
+- No dollar amounts, except the approved credit offer CREDIT_OFFER and the
+  measured typical cost TYPICAL_COST. Wherever
   it appears, "Some restrictions apply" must link to the Terms (TERMS_URL);
   in llms.txt the phrase and the Terms URL must both be present.
 - Every in-page anchor points at an id that exists.
@@ -62,6 +63,10 @@ SIGNUP_RE = re.compile(re.escape(SIGNUP_URL) + r"&from=[a-z0-9]+(?:-[a-z0-9]+)*"
 TERMS_URL = "https://app.puffinship.com/terms"
 # The one dollar figure the site may state. Change it here when the offer changes.
 CREDIT_OFFER = "$25 in credit"
+# The typical cost of a short, measured over real videos (2026-12-06). Change
+# it here, with a new measurement, when prices move.
+TYPICAL_COST = "about $1 to $2"
+ALLOWED_AMOUNTS = (CREDIT_OFFER, TYPICAL_COST)
 RESTRICTIONS_RE = re.compile(r"restrictions\s+apply", re.I)
 
 EM_DASH = "—"
@@ -210,7 +215,10 @@ def _copy_rules(where, s):
         out.append(f"{where}: em dash in {_around(s, i, i + 1)!r}")
     for m in BANNED_RE.finditer(s):
         out.append(f"{where}: banned word {m.group(0).lower()!r} in {_around(s, m.start(), m.end())!r}")
-    m = DOLLAR_RE.search(s.replace(CREDIT_OFFER, " " * len(CREDIT_OFFER)))
+    masked = s
+    for ok in ALLOWED_AMOUNTS:
+        masked = masked.replace(ok, " " * len(ok))
+    m = DOLLAR_RE.search(masked)
     if m:
         out.append(f"{where}: dollar amount in {_around(s, m.start(), m.end())!r}")
     return out

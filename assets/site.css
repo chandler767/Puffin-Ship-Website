@@ -934,5 +934,3 @@ img { display: block; }
 
 /* ── Home: pricing ────────────────────────────────────────────────────── */
 .callout p.price-typical { font-size: 18px; color: var(--ink-900); font-weight: 600; margin-bottom: 8px; }
-/* A visible marker for copy that is still waiting on a real figure. */
-mark.placeholder { background: #FFF1B8; color: var(--ink-900); outline: 2px dashed #B7791F; outline-offset: 1px; padding: 0 4px; border-radius: 3px; }
