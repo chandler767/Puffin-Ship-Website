@@ -58,7 +58,7 @@ Teams that would rather not set it up themselves can have the Puffin Ship team b
 
 ## Get started
 
-- Sign up: https://app.puffinship.com/login?mode=signup
+- Sign up: https://app.puffinship.com/signup
 - Documentation: https://app.puffinship.com/docs/ (public, no sign-in needed; start with https://app.puffinship.com/docs/getting-started.html)
 - Help setting it up: https://puffinship.com/contact/
 

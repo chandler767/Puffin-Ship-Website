@@ -17,7 +17,7 @@ Rules (see CLAUDE.md and the repositioning design):
   in llms.txt the phrase and the Terms URL must both be present.
 - Every in-page anchor points at an id that exists.
 - Every "Get started" link carries data-signup and points at SIGNUP_URL plus
-  "&from=<placement>" (a lowercase slug naming where the button sits, such as
+  "?from=<placement>" (a lowercase slug naming where the button sits, such as
   nav or home-hero, so signups can be counted by placement), and at least one
   exists.
 - The FAQPage JSON-LD matches the visible FAQ word for word.
@@ -58,8 +58,8 @@ from html.parser import HTMLParser
 SITE = "https://puffinship.com"
 GA_ID = "G-RY63074N1P"
 # The app's create-account entry. Get started opens the sign-up form, not sign-in.
-SIGNUP_URL = "https://app.puffinship.com/login?mode=signup"
-SIGNUP_RE = re.compile(re.escape(SIGNUP_URL) + r"&from=[a-z0-9]+(?:-[a-z0-9]+)*")
+SIGNUP_URL = "https://app.puffinship.com/signup"
+SIGNUP_RE = re.compile(re.escape(SIGNUP_URL) + r"\?from=[a-z0-9]+(?:-[a-z0-9]+)*")
 TERMS_URL = "https://app.puffinship.com/terms"
 # The one dollar figure the site may state. Change it here when the offer changes.
 CREDIT_OFFER = "$25 in credit"
@@ -400,7 +400,7 @@ def check_page(html, linked_css=""):
             problems.append("Get started is a button; it must be a link to the signup URL")
             continue
         if not SIGNUP_RE.fullmatch(l["href"] or ""):
-            problems.append(f"Get started link points at {l['href']!r}, not {SIGNUP_URL}&from=<placement>")
+            problems.append(f"Get started link points at {l['href']!r}, not {SIGNUP_URL}?from=<placement>")
         if not l["data_signup"]:
             problems.append("Get started link is missing data-signup")
 
