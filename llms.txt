@@ -8,6 +8,7 @@
 - How it works: https://puffinship.com/how-it-works/
 - Showcase: https://puffinship.com/showcase/
 - Use with your AI agent: https://puffinship.com/ai-agents/
+- Puffin Ship vs editing video with Claude: https://puffinship.com/vs-claude/
 - Pricing: https://puffinship.com/pricing/
 - FAQ: https://puffinship.com/faq/
 - About: https://puffinship.com/about/
@@ -35,6 +36,10 @@ The showcase features recent videos made entirely in Puffin Ship, each from a pr
 Puffin Ship works with any AI tool that supports MCP, the open standard for connecting AI apps to other services, including ChatGPT, Claude, Cursor, Gemini CLI and VS Code. Add https://app.puffinship.com/mcp as an MCP server or connector, sign in and approve it, then ask for the video you want. The agent can start a new project with you, upload footage through a link, start a video once you agree, answer review stops as you decide, and hand you the MP4 and Final Cut Pro project. It asks before anything that costs money, and it never asks you to paste a key into the chat. Setup steps for each app: https://app.puffinship.com/docs/guides/mcp-connect.html
 
 Developers can also start videos from their own systems through the API.
+
+## Puffin Ship and Claude
+
+Claude's chat apps take text, pictures and documents, not video files, so on their own they plan an edit and write the script rather than make the video. Claude Code can edit with ffmpeg, Python or Remotion code it writes, checking still frames it pulls out. Puffin Ship makes the video itself, hands back an MP4, subtitles and a Final Cut Pro project, and keeps the style in a project for the next video. Connect Puffin Ship to Claude over MCP to use both. Comparison: https://puffinship.com/vs-claude/
 
 ## Time saved
 

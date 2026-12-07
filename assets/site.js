@@ -249,6 +249,14 @@
       gtag('event', 'showcase_play', { video_name: name });
     }
   }, true);
+  // Which "Get started" was clicked, so drop-off can be read per placement.
+  // The placement is the ?from= value every signup link carries.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-signup]');
+    if (!a || typeof gtag !== 'function') return;
+    var m = /[?&]from=([a-z0-9-]+)/.exec(a.getAttribute('href') || '');
+    gtag('event', 'signup_click', { placement: m ? m[1] : 'unknown' });
+  });
   document.addEventListener('contextmenu', function (e) {
     if (e.target.tagName === 'VIDEO' && !e.target.closest('#tour')) e.preventDefault();
   });

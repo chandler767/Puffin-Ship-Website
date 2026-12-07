@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puffin Ship vs Editing Video with Claude</title>
+  <meta name="description" content="What you get when you ask Claude to edit a video, what Puffin Ship adds, and how to use the two together over MCP." />
+  <link rel="canonical" href="https://puffinship.com/vs-claude/" />
+  <link rel="icon" id="favicon" type="image/png" href="/assets/logo/puffin-mark.png" />
+  <script>
+    // Google Analytics with Consent Mode v2 (advanced). Consent defaults are set
+    // FIRST, before the tag processes anything, so analytics_storage is denied
+    // until the visitor accepts the cookie banner. The tag then loads on every
+    // page view and, while consent is denied, sends only cookieless pings (no
+    // analytics cookies are set). Accepting flips analytics_storage to granted;
+    // see the cookie banner code in /assets/site.js.
+    document.documentElement.className += ' js';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    });
+    gtag('set', 'url_passthrough', true);
+    gtag('js', new Date());
+    gtag('config', 'G-RY63074N1P', { anonymize_ip: true });
+    // The black mark disappears on dark browser tab strips: swap in the paper one there.
+    (function () {
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      if (!mq) return;
+      function apply() {
+        var el = document.getElementById('favicon');
+        if (el) el.href = '/assets/logo/puffin-mark' + (mq.matches ? '-paper' : '') + '.png';
+      }
+      mq.addEventListener('change', apply);
+      document.addEventListener('DOMContentLoaded', apply);
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RY63074N1P"></script>
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://puffinship.com/llms.txt" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Puffin Ship" />
+  <meta property="og:title" content="Puffin Ship vs Editing Video with Claude" />
+  <meta property="og:description" content="What you get when you ask Claude to edit a video, what Puffin Ship adds, and how to use the two together over MCP." />
+  <meta property="og:url" content="https://puffinship.com/vs-claude/" />
+  <meta property="og:image" content="https://puffinship.com/assets/og-image.jpg?v=8" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Puffin Ship: automate the boring part of making content. Over an hour per short, by hand. A few minutes with Puffin Ship." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Puffin Ship vs Editing Video with Claude" />
+  <meta name="twitter:description" content="What you get when you ask Claude to edit a video, what Puffin Ship adds, and how to use the two together over MCP." />
+  <meta name="twitter:image" content="https://puffinship.com/assets/og-image.jpg?v=8" />
+  <meta name="twitter:image:alt" content="Puffin Ship: automate the boring part of making content. Over an hour per short, by hand. A few minutes with Puffin Ship." />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://puffinship.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Puffin Ship vs editing with Claude", "item": "https://puffinship.com/vs-claude/" }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:ital,wght@0,300..800;1,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css?v=7" />
+  <script defer src="/assets/site.js?v=7"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Header: the same on every page (check_site.py fails if one drifts),
+       except aria-current, which marks the page you are on. -->
+  <header id="top" class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="nav-logo">
+        <img src="/assets/logo/puffin-mark.png" alt="" width="30" height="30" />
+        <span class="nav-wordmark">Puffin<span> Ship</span><span class="tm">™</span></span>
+      </a>
+      <nav class="nav-links" id="site-menu" aria-label="Main">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/showcase/">Showcase</a>
+        <a href="/ai-agents/">AI agents</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="https://app.puffinship.com/docs/">Docs</a>
+      </nav>
+      <div class="nav-cta">
+        <!-- Every "Get started" link goes to the same signup URL, and
+             .github/scripts/check_site.py fails the build if one drifts. -->
+        <a href="https://app.puffinship.com/signup?from=nav" data-signup class="btn btn-primary btn-sm">Get started</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" hidden>
+          <span class="nav-toggle-icon" aria-hidden="true"><span></span></span><span class="nav-toggle-text">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+  <div class="page-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="page-hero-inner">
+      <div class="hero-eyebrow">Puffin Ship and Claude</div>
+      <h1 class="page-h1">Use Puffin Ship with Claude, <span>not instead of&nbsp;it.</span></h1>
+      <p class="page-sub">Claude is good with words: the script, the hook, which moments matter. Turning your footage into a finished, captioned short is a different job. Here is what each one hands you, and how they work together.</p>
+      <div class="hero-actions">
+        <a href="https://app.puffinship.com/signup?from=vs-claude-hero" data-signup class="btn btn-primary btn-lg">Get started</a>
+        <a href="#together" class="btn btn-outline btn-lg">Use them together</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keep every line here true of Claude as it is today, and check it again
+       when Claude changes. Say what each tool hands you; never knock it. -->
+  <section class="wrap section-pad" aria-labelledby="get-h">
+    <div class="section-head">
+      <div class="eyebrow">Side by side</div>
+      <h2 id="get-h" class="section-h2">What you get when you ask for a short</h2>
+      <p class="section-sub">The same request, a 60-second vertical short from a recording, in three places.</p>
+    </div>
+    <div class="vs">
+      <div class="vs-col">
+        <h3 class="vs-name">Claude in a chat</h3>
+        <dl>
+          <dt>What it can take</dt><dd>Text, pictures and documents. It cannot open your video file and cut it.</dd>
+          <dt>What you get back</dt><dd>A script, a list of cuts, caption text, or commands for you to type yourself.</dd>
+          <dt>Who edits</dt><dd>You do, in your own video editor.</dd>
+          <dt>The next video</dt><dd>You bring the style back each time, in your prompt or saved instructions, and edit again.</dd>
+        </dl>
+      </div>
+      <div class="vs-col">
+        <h3 class="vs-name">Claude Code</h3>
+        <dl>
+          <dt>What it can take</dt><dd>Files on your computer, with tools it installs and drives, such as ffmpeg, Python or Remotion.</dd>
+          <dt>What you get back</dt><dd>An MP4 made by code it wrote, or the code itself.</dd>
+          <dt>Checking the picture</dt><dd>It cannot watch or hear the video. It can check still frames it pulls out, when asked to.</dd>
+          <dt>The next video</dt><dd>It adapts its code again, unless you keep that code working yourself.</dd>
+        </dl>
+      </div>
+      <div class="vs-col vs-us">
+        <h3 class="vs-name">Puffin Ship</h3>
+        <dl>
+          <dt>What it can take</dt><dd>Recordings, screen captures, photos or a script, uploaded in the browser or by your AI agent.</dd>
+          <dt>What you get back</dt><dd>A finished MP4, subtitles, and a Final Cut Pro project you can keep editing.</dd>
+          <dt>Checking the picture</dt><dd>A review step can look at stills across the cut, check them against what is said, and send fixes back to the step that caused them.</dd>
+          <dt>The next video</dt><dd>Press New Video. The saved project makes it the same way.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-band" aria-labelledby="hard-h">
+    <div class="wrap section-pad">
+      <div class="section-head">
+        <div class="eyebrow">Where it gets hard</div>
+        <h2 id="hard-h" class="section-h2">Editing by chat works once. A weekly short is harder.</h2>
+      </div>
+      <div class="cmp-grid">
+        <div class="card cmp-card">
+          <h3>The style has to be carried over</h3>
+          <p>Each video is made fresh from your prompts and whatever code you kept, so small differences add up. In Puffin Ship the style is saved in a project: the captions, the pacing, the framing, your brand, and where it stops for you to check.</p>
+        </div>
+        <div class="card cmp-card">
+          <h3>A finished file is hard to nudge</h3>
+          <p>To move one cut in a video made by code, you ask again and wait for it again. Puffin Ship gives you a Final Cut Pro project with every clip in place, and in the browser you can point at a moment and say what to change.</p>
+        </div>
+        <div class="card cmp-card">
+          <h3>Small mistakes are easy to miss</h3>
+          <p>Captions that drift out of time, a cut in the middle of a sentence, a graphic over a face. Working from a transcript and a few stills, these slip through. Puffin Ship times captions word by word, and a review step can look for problems like these before you see the cut.</p>
+        </div>
+        <div class="card cmp-card">
+          <h3>You look after the tools</h3>
+          <p>Code that edits video needs ffmpeg, fonts, the right versions and somewhere to render. Puffin Ship does all of that in the browser. Most shorts cost about $1 to $2, and every version shows what it used.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="together" class="dark-band" aria-labelledby="together-h">
+    <div class="wrap section-pad agent-split">
+      <div class="section-head">
+        <div class="eyebrow">Better together</div>
+        <h2 id="together-h" class="section-h2">Ask in Claude. Puffin Ship makes the video.</h2>
+        <p class="section-sub">Connect Puffin Ship to Claude over MCP and keep working where you already are. Claude can start a project with you, upload your footage, make the video when you say yes, look over the result, and hand you the MP4 and the Final Cut Pro project.</p>
+        <ul class="client-list"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Cursor</li><li>and any other MCP client</li></ul>
+        <p style="margin-top:22px"><a class="more-link" href="/ai-agents/">Connect your AI agent <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <div class="mcp-box">
+        <ol>
+          <li><span class="n" aria-hidden="true">1</span><div><strong>Add Puffin Ship as a connector</strong>
+            <div class="url-row"><code class="url-code" id="mcp-url-vs">https://app.puffinship.com/mcp</code><button type="button" class="copy-btn" data-copy="mcp-url-vs" hidden>Copy</button></div></div></li>
+          <li><span class="n" aria-hidden="true">2</span><div><strong>Ask for a video</strong><p>"Make this week's short from the webinar I'm about to upload, in the same style as last week's."</p></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><strong>Say yes when it asks</strong><p>It asks before anything that costs money, then hands you the video.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-pad" aria-labelledby="enough-h">
+    <div class="section-head">
+      <div class="eyebrow">To be fair</div>
+      <h2 id="enough-h" class="section-h2">When Claude on its own is enough</h2>
+    </div>
+    <ul class="reuse-list cmp-fair">
+      <li>You need the words, not the video: a script, a hook, caption text or a title</li>
+      <li>It is a one-off: trim one file, change its format, or burn in captions once</li>
+      <li>You enjoy building your own editing code and keeping it working</li>
+    </ul>
+    <p class="vs-note">If you make the same kind of video every week, that is what Puffin Ship is for. Puffin Ship is an independent product, not made or endorsed by the makers of Claude. Claude and ChatGPT are trademarks of their owners.</p>
+  </section>
+
+  <section class="wrap closing" aria-labelledby="closing-h">
+    <h2 id="closing-h" class="section-h2">Keep Claude. Add the video.</h2>
+    <a href="https://app.puffinship.com/signup?from=vs-claude-footer" data-signup class="btn btn-primary btn-lg">Get started</a>
+    <p class="hero-credit" style="margin-top:14px">New accounts start with $25 in credit. <a class="fine-link" href="https://app.puffinship.com/terms">Some restrictions apply.</a></p>
+  </section>
+  </main>
+  <!-- Footer: the same on every page (check_site.py fails if one drifts). -->
+  <footer class="footer-wrap">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="/assets/logo/puffin-mark.png" alt="" width="26" height="26" />
+          <span class="footer-brand-name">Puffin Ship</span>
+        </div>
+        <p class="footer-tagline">Automated video production.</p>
+        <address class="footer-contact">
+          <a href="tel:+14154098722">415-409-8722</a>
+          <a href="mailto:info@puffinship.com">info@puffinship.com</a>
+        </address>
+      </div>
+      <div>
+        <div class="footer-col-head">Product</div>
+        <div class="footer-col-links">
+          <a href="/how-it-works/">How it works</a>
+          <a href="/showcase/">Showcase</a>
+          <a href="/ai-agents/">Use with your AI agent</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Set up for you</a>
+          <!-- The docs live in the app and are public. -->
+          <a href="https://app.puffinship.com/docs/">Docs</a>
+          <a href="https://app.puffinship.com/login">Sign in</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-head">Legal</div>
+        <div class="footer-col-links">
+          <a href="https://app.puffinship.com/terms">Terms of Service</a>
+          <a href="https://app.puffinship.com/privacy">Privacy Policy</a>
+          <a href="https://app.puffinship.com/aup">Acceptable Use</a>
+          <button type="button" id="cookie-settings" class="footer-linklike">Cookie settings</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Puffin Ship, Inc.</span>
+      <span>Automated video production</span>
+    </div>
+  </footer>
+  <!-- Cookie consent banner -->
+  <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+    <p class="cookie-banner-text">
+      We'd like to use Google Analytics to understand how this site is used. It's optional, and nothing is set unless you accept.
+      See our <a href="https://app.puffinship.com/privacy">Privacy Policy</a>.
+    </p>
+    <div class="cookie-banner-actions">
+      <!-- btn-ghost, not btn-outline: the banner sits on --ink-900, and
+           btn-outline's dark --text-body gave 1.18:1 contrast (invisible).
+           Both buttons share one style so neither is the nudged option. -->
+      <button type="button" id="cookie-decline" class="btn btn-ghost btn-sm">Decline</button>
+      <button type="button" id="cookie-accept" class="btn btn-ghost btn-sm">Accept</button>
+    </div>
+  </div>
+</body>
+</html>
