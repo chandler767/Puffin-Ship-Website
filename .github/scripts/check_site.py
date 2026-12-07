@@ -592,6 +592,15 @@ def check_site(root="."):
             problems.append(f"{url}: og:url {r.meta.get('og:url')!r} does not match the canonical URL")
         if f"gtag/js?id={GA_ID}" not in html or f"'config', '{GA_ID}'" not in html:
             problems.append(f"{url}: Google Analytics tag {GA_ID} is missing")
+        # Nothing may reach a third party before the visitor accepts cookies
+        # (the privacy policy promises this). The tag loads only from
+        # psLoadAnalytics(), after consent; fonts are self-hosted.
+        if re.search(r"<script\b[^>]*\bsrc\s*=\s*[\"'][^\"']*googletagmanager\.com", html, re.I):
+            problems.append(f"{url}: a <script src> loads Google Analytics before the visitor accepts cookies; "
+                            "load it from psLoadAnalytics() instead")
+        if re.search(r"fonts\.(googleapis|gstatic)\.com", html + "\n".join(css)):
+            problems.append(f"{url}: loads Google Fonts, which sends the visitor's address to Google without consent; "
+                            "use the self-hosted fonts in /assets/fonts/")
     for t, urls in titles.items():
         if len(urls) > 1:
             problems.append(f"title {t!r} is used by more than one page: {', '.join(urls)}")

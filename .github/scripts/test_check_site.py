@@ -424,8 +424,9 @@ class RetiredTermTests(unittest.TestCase):
         self.assertEqual(check(html, GOOD_LLMS), [])
 
 
-GA = ("<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-RY63074N1P\"></script>"
-      "<script>gtag('config', 'G-RY63074N1P', {});</script>")
+GA = ("<script>window.psLoadAnalytics = function () { gtag('config', 'G-RY63074N1P', {});"
+      " var s = document.createElement('script');"
+      " s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RY63074N1P'; };</script>")
 HEADER = ('<header id="top"><a href="/">Home</a><a href="/pricing/"{cur}>Pricing</a>'
           f'<a href="{SIGNUP_URL}?from=nav" data-signup>Get started</a></header>')
 FOOTER = '<footer><a href="/pricing/">Pricing</a></footer>'
@@ -521,6 +522,22 @@ class CheckWholeSiteTests(unittest.TestCase):
     def test_missing_ga(self):
         self.write("pricing/index.html", site_page("/pricing/", "Pricing", ga=""))
         self.flags("Google Analytics")
+
+    def test_ga_loaded_before_consent(self):
+        static = ("<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-RY63074N1P\"></script>"
+                  "<script>gtag('config', 'G-RY63074N1P', {});</script>")
+        self.write("pricing/index.html", site_page("/pricing/", "Pricing", ga=static))
+        self.flags("before the visitor accepts cookies")
+
+    def test_google_fonts_link(self):
+        link = '<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk" rel="stylesheet" />'
+        self.write("pricing/index.html", site_page("/pricing/", "Pricing", head_extra=link))
+        self.flags("Google Fonts")
+
+    def test_google_fonts_import_in_linked_css(self):
+        self.write("assets/x.css", "@import url(https://fonts.googleapis.com/css2?family=Hanken+Grotesk);")
+        self.write("pricing/index.html", site_page("/pricing/", "Pricing", head_extra='<link rel="stylesheet" href="/assets/x.css" />'))
+        self.flags("Google Fonts")
 
     def test_page_copy_rules_apply_to_every_page(self):
         self.write("pricing/index.html", site_page("/pricing/", "Pricing", "<p>Start free today</p>"))

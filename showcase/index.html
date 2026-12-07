@@ -9,12 +9,11 @@
   <link rel="icon" id="favicon" type="image/png" href="/assets/logo/puffin-mark.png" />
   <link rel="preload" as="image" href="/assets/showcase/snowboard.jpg" fetchpriority="high" />
   <script>
-    // Google Analytics with Consent Mode v2 (advanced). Consent defaults are set
-    // FIRST, before the tag processes anything, so analytics_storage is denied
-    // until the visitor accepts the cookie banner. The tag then loads on every
-    // page view and, while consent is denied, sends only cookieless pings (no
-    // analytics cookies are set). Accepting flips analytics_storage to granted;
-    // see the cookie banner code in /assets/site.js.
+    // Google Analytics with Consent Mode v2 (basic). Nothing goes to Google
+    // until the visitor accepts the cookie banner: the tag is not even loaded
+    // before then. psLoadAnalytics() loads it, and runs only after consent is
+    // granted: here, on a page view after an earlier Accept, or from the
+    // cookie banner code in /assets/site.js when the visitor presses Accept.
     document.documentElement.className += ' js';
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
@@ -22,12 +21,24 @@
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
-      analytics_storage: 'denied',
-      wait_for_update: 500
+      analytics_storage: 'denied'
     });
-    gtag('set', 'url_passthrough', true);
     gtag('js', new Date());
-    gtag('config', 'G-RY63074N1P', { anonymize_ip: true });
+    window.psLoadAnalytics = function () {
+      if (window.psAnalyticsLoaded) return;
+      window.psAnalyticsLoaded = true;
+      gtag('config', 'G-RY63074N1P', { anonymize_ip: true });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RY63074N1P';
+      document.head.appendChild(s);
+    };
+    try {
+      if (localStorage.getItem('ps_cookie_consent_v1') === 'granted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        window.psLoadAnalytics();
+      }
+    } catch (e) {}
     // The black mark disappears on dark browser tab strips: swap in the paper one there.
     (function () {
       var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
@@ -40,7 +51,6 @@
       document.addEventListener('DOMContentLoaded', apply);
     })();
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RY63074N1P"></script>
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://puffinship.com/llms.txt" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
@@ -185,9 +195,9 @@
   ]
 }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:ital,wght@0,300..800;1,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque-normal-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-normal-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v=1" />
   <link rel="stylesheet" href="/assets/site.css?v=7" />
   <script defer src="/assets/site.js?v=7"></script>
 </head>
